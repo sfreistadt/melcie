@@ -1,0 +1,2 @@
+# GitHub Pages settings. Folders that start with _ are never published.
+exclude: [AGENTS.md, CLAUDE.md]

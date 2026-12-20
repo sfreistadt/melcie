@@ -1,0 +1,9 @@
+#!/bin/sh
+# Checks the site before each commit and stops the commit if anything is wrong.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+# GitHub Desktop doesn't always know where Node is installed, so look in the usual places.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:$HOME/homebrew/bin:$HOME/.volta/bin"
+for d in "$HOME"/.nvm/versions/node/*/bin; do [ -d "$d" ] && PATH="$PATH:$d"; done
+export PATH
+command -v node >/dev/null || { echo "Melcie: Node wasn't found, so the check couldn't run. Nothing was committed." >&2; exit 1; }
+node _tools/check.mjs >&2 || { echo "Melcie: something is wrong, so nothing was committed." >&2; exit 1; }
